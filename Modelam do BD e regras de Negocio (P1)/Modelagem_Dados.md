@@ -25,7 +25,7 @@
 **Cliente_Empresa** (<u>ID_Cliente</u>, CNPJ, Razao_Social)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Cliente referencia Cliente(ID_Cliente)
 
-**Cliente_Fisico** (<u>ID_Cliente</u>, Nome_completo, CPF, Sexo, Data_nascimento,)  
+**Cliente_Fisico** (<u>ID_Cliente</u>, Nome_completo, CPF, Sexo, Data_nascimento)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Cliente referencia Cliente(ID_Cliente)
 
 
@@ -43,32 +43,30 @@
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Beneficio referencia Beneficio(ID_Beneficio)
 
 
-
 ## Informações dos Contratos
-<u></u>
 
-**Contrato** (<u>ID_Contrato</u>, <u>ID_Cliente</u>, Data_Criacao, Data_Ativacao_Prevista, Data_Ativacao_Real, Data_Fim_Fidelidade, Data_Proximo_Reajuste, Primeiro_Vencimento, Modalidade_Pagamento, Valor_Entrada)  
+**Contrato** (<u>ID_Contrato</u>, ID_Cliente, Data_Criacao, Data_Ativacao_Prevista, Data_Ativacao_Real, Data_Fim_Fidelidade, Data_Proximo_Reajuste, Primeiro_Vencimento, Modalidade_Pagamento)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Cliente referencia Cliente(ID_Cliente)
 
-**Endereco_Contrato** (<u>ID_Contrato</u>, CEP, Bairro, Rua, Numero, Complemento, Ponto_Referencia)
+**Endereco_Contrato** (<u>ID_Contrato</u>, CEP, Bairro, Rua, Numero, Complemento, Ponto_Referencia)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
 
-**Alteracoes_Status** (<u>ID_Status</u>, ID_Contrato, Status, Data_Inicio, Data_termino, Motivo)  
+**Alteracoes_Status** (<u>ID_Contrato</u>, Status, <u>Data_Inicio</u>, Data_termino, Motivo)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
 
-**Alteracoes_Contrato** (<u>ID_Contrato</u>, ID_Plano, Data_inicio, Data_termino)  
+**Alteracoes_Plano_Contrato** (<u>ID_Contrato</u>, ID_Plano, <u>Data_Inicio</u>, Data_termino)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Plano referencia Plano(ID_Plano)
 
-**Cosumo_Envio** (<u>ID_Contrato</u>, Quantidade_Download, Quantidade_Upload, <u>Data_Referencia</u>)  
+**Consumo_Envio** (<u>ID_Contrato</u>, Download, Upload, <u>Data_Referencia</u>)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
 
 
 ## Informações dos Chamados e Visitas
 
-**Chamado** (<u>ID_chamado</u>, <u>ID_Contrato</u>, Data_abertura, Data_Encerramento, Canal, Categoria, ID_Funcionario, Resultado, ID_Ordem_Servico)  
-&nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
-&nbsp;&nbsp;&nbsp;&nbsp;ID_Funcionario referencia Funcionario(ID_Funcionario)
+**Chamado** (<u>ID_chamado</u>, ID_Contrato, Data_abertura, Data_Encerramento, Canal, Categoria, ID_Funcionario, Resultado, ID_Ordem_Servico)  
+&nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)  
+&nbsp;&nbsp;&nbsp;&nbsp;ID_Funcionario referencia Funcionario(ID_Funcionario)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Ordem_Servico referencia Ordem_Servico(ID_Ordem_Servico)
 
 **Ordem_Servico** (<u>ID_Ordem_Servico</u>, ID_Contrato, ID_Funcionario_Criacao, Tipo_OS, Data_criação, Data_finalizada, Status)  
@@ -78,6 +76,18 @@
 
 **Categorias_OS** (<u>Tipo_OS</u>, Dias_Termino_Esperado)  
 
-**Visita** (<u>ID_Visita</u>, ID_Ordem_Servico, Data_Visita_Planejada, Data_Visita_Realizada, Status, ID_Funcionario, resultado)  
-&nbsp;&nbsp;&nbsp;&nbsp;ID_Funcionario referencia Funcionario(ID_Funcionario)
+**Visita** (<u>ID_Visita</u>, ID_Ordem_Servico, Data_Visita_Planejada, Data_Visita_Realizada, Status, ID_Funcionario, Resultado)  
+&nbsp;&nbsp;&nbsp;&nbsp;ID_Funcionario referencia Funcionario(ID_Funcionario)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Ordem_Servico referencia Ordem_Servico(ID_Ordem_Servico)
+
+
+## Informações do Financeiro dos Contratos
+
+**Cobranca** (<u>ID_Cobranca</u>, ID_Contrato, Tipo_Cobranca, Valor_Base_Cobranca, Data_Criacao, Inicio_Periodo, Fim_Periodo, Data_Vencimento, Data_Cancelamento, Motivo_Cancelamento)  
+&nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
+
+**Ajuste_Cobranca** (<u>ID_Ajuste_Cobranca</u>, ID_Cobranca, Data_Criacao, Tipo, Valor_Fixo, Valor_Percentual, Motivo)  
+&nbsp;&nbsp;&nbsp;&nbsp;ID_Cobranca referencia Cobranca(ID_Cobranca)
+
+**Pagamentos** (<u>ID_Pagamentos</u>, ID_Cobranca, Valor_Pago, Data_Pagamento, Forma_Pagamento)  
+&nbsp;&nbsp;&nbsp;&nbsp;ID_Cobranca referencia Cobranca(ID_Cobranca)
