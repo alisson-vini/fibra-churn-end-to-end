@@ -132,7 +132,7 @@ que depende de outro atributo não chave).
 Foram analisados três casos suspeitos:
 | Tabela | Possível dependência transitiva | Viola a 3FN? |
 | --- | --- | --- |
-| Tabelas de endereço | CEP definir Bairro e Rua | Nem sempre um CEP defini unicamente uma rua e bairro, as vezes um mesmo CEP pode abranger uma cidade, então não viola a 3FN |
+| Tabelas de endereço | CEP definir Bairro e Rua | Nem sempre um CEP define unicamente uma rua e bairro, as vezes um mesmo CEP pode abranger uma cidade, então não viola a 3FN |
 | Contrato | se a Data_Criacao definir sempre a Data_Proximo_Reajuste | essa dependência não existe pela regra de negócio que barra isso |
 | Funcionario | Se o Cargo definir qual setor e ou salário esse funcionário vai ganhar | não ocorre pois funcionários de um mesmo cargo podem ganhar salários diferentes e trabalhar em setores diferentes, como por exemplo um analista que trabalha no financeiro e outro no comercial e ganham salários diferentes|
 
