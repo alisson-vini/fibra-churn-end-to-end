@@ -45,7 +45,7 @@
 
 ## Informações dos Contratos
 
-**Contrato** (<ins>ID_Contrato</ins>, ID_Cliente, Data_Criacao, Data_Ativacao_Prevista, Data_Ativacao_Real, Data_Fim_Fidelidade, Data_Proximo_Reajuste, Primeiro_Vencimento, Modalidade_Pagamento)  
+**Contrato** (<ins>ID_Contrato</ins>, ID_Cliente, Data_Criacao, Data_Ativacao_Prevista, Data_Ativacao_Real, Data_Fim_Fidelidade, Data_Proximo_Reajuste, Data_Ultimo_Reajuste, Primeiro_Vencimento, Modalidade_Pagamento)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Cliente referencia Cliente(ID_Cliente)
 
 **Endereco_Contrato** (<ins>ID_Contrato</ins>, CEP, Bairro, Rua, Numero, Complemento, Ponto_Referencia, Cidade, UF)  
