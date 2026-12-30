@@ -158,6 +158,7 @@ Esse arquivo serve para descrever cada informação presente em cada tabela do B
 | Status | TEXT | `aguardando_assinatura`, `aguardando_instalacao`, `ativo`, `suspenso` (a pedido), `bloqueado` (falta de pagamento) ou `cancelado` | Ambos | NOT NULL, CHECK |
 | Data_Inicio | TIMESTAMPTZ | Início do status | Sistema | PK composta |
 | Data_Termino | TIMESTAMPTZ | Fim do status; vazia no status atual | Sistema | NULL, CHECK (>= Data_Inicio) |
+| Data_Termino_Prevista | TIMESTAMPTZ | Fim do período de suspensão | Pessoa | NOT NULL, CHECK (Data_Inicio) |
 | Motivo | TEXT | Motivo da mudança, diferente de NULL somente para: `suspenso`, `bloqueado`, `cancelado` | Ambos | NULL |
  
 ### Alteracoes_Plano_Contrato
@@ -243,7 +244,7 @@ Esse arquivo serve para descrever cada informação presente em cada tabela do B
 | Data_Criacao | DATE | Data do ajuste | Sistema | NOT NULL, DEFAULT CURRENT_DATE |
 | Tipo | TEXT | `desconto` ou `acrescimo` | Ambos | NOT NULL, CHECK |
 | Valor_Fixo | NUMERIC(10,2) | Valor do ajuste em reais | Ambos | NULL, CHECK (> 0) |
-| Valor_Percentual | NUMERIC(5,2) | Percentual sobre o valor base | Pessoa | NULL, CHECK (> 0) |
+| Valor_Percentual | NUMERIC(5,2) | Percentual sobre o valor base | Ambos | NULL, CHECK (> 0) |
 | Motivo | TEXT | Motivo do ajuste | Ambos | NOT NULL |
  
 Apenas um dos campos, `Valor_Fixo` ou `Valor_Percentual`, deve ser preenchido.

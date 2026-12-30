@@ -51,7 +51,7 @@
 **Endereco_Contrato** (<ins>ID_Contrato</ins>, CEP, Bairro, Rua, Numero, Complemento, Ponto_Referencia, Cidade, UF)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
 
-**Alteracoes_Status** (<ins>ID_Contrato</ins>, Status, <ins>Data_Inicio</ins>, Data_termino, Motivo)  
+**Alteracoes_Status** (<ins>ID_Contrato</ins>, Status, <ins>Data_Inicio</ins>, Data_termino, Data_Termino_Prevista, Motivo)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
 
 **Alteracoes_Plano_Contrato** (<ins>ID_Contrato</ins>, ID_Plano, <ins>Data_Inicio</ins>, Data_termino)  
