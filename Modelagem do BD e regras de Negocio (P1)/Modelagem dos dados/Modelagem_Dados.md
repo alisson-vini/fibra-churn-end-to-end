@@ -2,7 +2,7 @@
 
 ## Informações Funcionários
 
-**Funcionario** (<ins>ID_Funcionario</ins>, Nome, Sexo, Data_Nascimento, CPF, email, Login, Senha, Cargo, Salario, Setor, Data_Entrada, Data_Saida)  
+**Funcionario** (<ins>ID_Funcionario</ins>, Nome, Sexo, Data_Nascimento, CPF, Email, Login, Senha, Cargo, Salario, Setor, Data_Entrada, Data_Saida)  
 
 **Numero_Funcionario** (<ins>ID_Funcionario</ins>, <ins>Numero</ins>)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Funcionario referencia Funcionario(ID_Funcionario)
@@ -13,7 +13,7 @@
 
 ## Informações dos Clientes
 
-**Cliente** (<ins>ID_Cliente</ins>, Email, Data_cadastro, Funcionario_Criacao)  
+**Cliente** (<ins>ID_Cliente</ins>, Email, Data_Cadastro, Funcionario_Criacao)  
 &nbsp;&nbsp;&nbsp;&nbsp;Funcionario_Criacao referencia Funcionario(ID_Funcionario)
 
 **Numero_Cliente** (<ins>ID_Cliente</ins>, <ins>Numero</ins>)  
@@ -31,12 +31,12 @@
 
 ## Informações dos Planos
 
-**Plano** (<ins>ID_Plano</ins>, Nome_plano, Quantidade_internet, Data_Criacao)
+**Plano** (<ins>ID_Plano</ins>, Nome_Plano, Quantidade_internet, Data_Criacao)
 
 **Preco_Plano** (<ins>ID_Plano</ins>, <ins>Data_Inicio</ins>, Data_Fim, Valor)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Plano referencia Plano(ID_Plano)
 
-**Beneficio** (<ins>ID_Beneficio</ins>, Nome_Beneficio, info_Beneficio)  
+**Beneficio** (<ins>ID_Beneficio</ins>, Nome_Beneficio, Info_Beneficio)  
 
 **Beneficio_Plano** (<ins>ID_Beneficio</ins>, <ins>ID_Plano</ins>, <ins>Data_Inicio</ins>, Data_Termino)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Plano referencia Plano(ID_Plano)  
@@ -51,10 +51,10 @@
 **Endereco_Contrato** (<ins>ID_Contrato</ins>, CEP, Bairro, Rua, Numero, Complemento, Ponto_Referencia, Cidade, UF)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
 
-**Alteracoes_Status** (<ins>ID_Contrato</ins>, Status, <ins>Data_Inicio</ins>, Data_termino, Data_Termino_Prevista, Motivo)  
+**Alteracoes_Status** (<ins>ID_Contrato</ins>, Status, <ins>Data_Inicio</ins>, Data_Termino, Data_Termino_Prevista, Motivo)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)
 
-**Alteracoes_Plano_Contrato** (<ins>ID_Contrato</ins>, ID_Plano, <ins>Data_Inicio</ins>, Data_termino)  
+**Alteracoes_Plano_Contrato** (<ins>ID_Contrato</ins>, ID_Plano, <ins>Data_Inicio</ins>, Data_Termino)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Plano referencia Plano(ID_Plano)
 
@@ -64,12 +64,12 @@
 
 ## Informações dos Chamados e Visitas
 
-**Chamado** (<ins>ID_chamado</ins>, ID_Contrato, Data_abertura, Data_Encerramento, Canal, Categoria, ID_Funcionario, Resultado, ID_Ordem_Servico)  
+**Chamado** (<ins>ID_Chamado</ins>, ID_Contrato, Data_abertura, Data_Encerramento, Canal, Categoria, ID_Funcionario, Resultado, ID_Ordem_Servico)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Funcionario referencia Funcionario(ID_Funcionario)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Ordem_Servico referencia Ordem_Servico(ID_Ordem_Servico)
 
-**Ordem_Servico** (<ins>ID_Ordem_Servico</ins>, ID_Contrato, ID_Funcionario_Criacao, Tipo_OS, Data_criação, Data_finalizada, Status)  
+**Ordem_Servico** (<ins>ID_Ordem_Servico</ins>, ID_Contrato, ID_Funcionario_Criacao, Tipo_OS, Data_Criacao, Data_finalizada, Status)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Contrato referencia Contrato(ID_Contrato)  
 &nbsp;&nbsp;&nbsp;&nbsp;Tipo_OS referencia Categorias_OS(Tipo_OS)  
 &nbsp;&nbsp;&nbsp;&nbsp;ID_Funcionario_Criacao referencia Funcionario(ID_Funcionario)
@@ -118,8 +118,8 @@ A tabela já está na Segunda FN porque:
 | Numero_Cliente | (ID_Cliente, Numero) | nenhuma | Não há colunas fora da chave, então não pode haver dependência parcial |
 | Preco_Plano | (ID_Plano, Data_Inicio) | Data_Fim, Valor | O valor e a data final variam a cada período de preço do plano |
 | Beneficio_Plano | (ID_Beneficio, ID_Plano, Data_Inicio) | Data_Termino | A data de término se refere a um período específico daquele benefício naquele plano |
-| Alteracoes_Status | (ID_Contrato, Data_Inicio) | Status, Data_termino, Motivo | O status, a data de término e o motivo variam a cada período do contrato |
-| Alteracoes_Plano_Contrato | (ID_Contrato, Data_Inicio) | ID_Plano, Data_termino | O plano e a data de término variam a cada período do contrato |
+| Alteracoes_Status | (ID_Contrato, Data_Inicio) | Status, Data_Termino, Motivo | O status, a data de término e o motivo variam a cada período do contrato |
+| Alteracoes_Plano_Contrato | (ID_Contrato, Data_Inicio) | ID_Plano, Data_Termino | O plano e a data de término variam a cada período do contrato |
 | Consumo_Envio | (ID_Contrato, Data_Referencia) | Download, Upload | Os volumes dependem do contrato e do mês de referência |
 
 As demais tabelas têm chaves candidatas de uma única coluna e, por cumprirem a 1FN, já estão na 2FN. Nenhuma alteração foi necessária.

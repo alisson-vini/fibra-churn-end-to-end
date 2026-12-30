@@ -158,7 +158,7 @@ Esse arquivo serve para descrever cada informação presente em cada tabela do B
 | Status | TEXT | `aguardando_assinatura`, `aguardando_instalacao`, `ativo`, `suspenso` (a pedido), `bloqueado` (falta de pagamento) ou `cancelado` | Ambos | NOT NULL, CHECK |
 | Data_Inicio | TIMESTAMPTZ | Início do status | Sistema | PK composta |
 | Data_Termino | TIMESTAMPTZ | Fim do status; vazia no status atual | Sistema | NULL, CHECK (>= Data_Inicio) |
-| Data_Termino_Prevista | TIMESTAMPTZ | Fim do período de suspensão | Pessoa | NOT NULL, CHECK (Data_Inicio) |
+| Data_Termino_Prevista | TIMESTAMPTZ | Fim do período de suspensão | Pessoa | NULL, CHECK ((Status = 'suspenso') = (Data_Termino_Prevista IS NOT NULL)), CHECK (>= Data_Inicio) |
 | Motivo | TEXT | Motivo da mudança, diferente de NULL somente para: `suspenso`, `bloqueado`, `cancelado` | Ambos | NULL |
  
 ### Alteracoes_Plano_Contrato
@@ -186,7 +186,7 @@ Esse arquivo serve para descrever cada informação presente em cada tabela do B
 | ID_Contrato | INTEGER | Contrato que abriu o chamado | Pessoa | NOT NULL, FK Contrato |
 | Data_Abertura | TIMESTAMPTZ | Momento da abertura | Sistema | NOT NULL, DEFAULT now() |
 | Data_Encerramento | TIMESTAMPTZ | Momento do encerramento | Sistema | NULL, CHECK (>= Data_Abertura) |
-| Canal | TEXT | `telefone`, `whatsapp` ou `loja` | Pessoa | NOT NULL, CHECK |
+| Canal | TEXT | `telefone`, `whatsapp` ou `loja` | Ambos | NOT NULL, CHECK |
 | Categoria | TEXT | `lentidao`, `sem_conexao`, `cobranca`, `pedido_cancelamento`, `pedido_suspensao`, `mudanca_endereco` ou `contato_comercial` | Pessoa | NOT NULL, CHECK |
 | ID_Funcionario | INTEGER | Atendente | Sistema | NOT NULL, FK Funcionario |
 | Resultado | TEXT | `resolvido`, `gerou_os` ou `nao_resolvido`; vazio enquanto aberto | Pessoa | NULL, CHECK |
@@ -201,7 +201,7 @@ Esse arquivo serve para descrever cada informação presente em cada tabela do B
 | Tipo_OS | TEXT | Tipo do serviço | Ambos | NOT NULL, FK Categorias_OS |
 | Data_Criacao | TIMESTAMPTZ | Momento da criação | Sistema | NOT NULL, DEFAULT now() |
 | Data_Finalizada | TIMESTAMPTZ | Momento da conclusão | Sistema | NULL, CHECK (>= Data_Criacao) |
-| Status | TEXT | `aberta`, `suspensa` ou `fechada` | Ambos | NOT NULL, CHECK |
+| Status | TEXT | `aberta`, `suspensa` ou `fechada`, `cancelada` | Ambos | NOT NULL, CHECK |
  
 ### Categorias_OS
 | Coluna | Tipo | Descrição | Preenchimento | Constraints |
